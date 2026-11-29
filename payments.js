@@ -19,7 +19,7 @@
     if (card) {
       const p = document.createElement("p");
       p.style.cssText = "font-size:11px;color:#64748b;text-align:center;margin:14px 0 0";
-      p.textContent = "Fun IQ-style quiz for entertainment. Not a clinical or professional assessment.";
+      p.textContent = "A quick 20-question IQ estimate. Not a clinical test.";
       card.appendChild(p);
     }
   }
@@ -53,7 +53,7 @@
     ctx.textAlign = "left"; ctx.fillText("Date Issued: " + date, 110, 730);
     ctx.textAlign = "right"; ctx.fillText("Certificate ID: " + id, 1090, 730);
     ctx.textAlign = "center"; ctx.font = "18px sans-serif";
-    ctx.fillText("For entertainment purposes only. Not a clinical or professional assessment.", 600, 775);
+    ctx.fillText("Estimated score based on a 20-question quiz. Not a clinical assessment.", 600, 775);
     const link = document.createElement("a");
     link.download = name.replace(/\s+/g, "_") + "_IQ_Certificate.png";
     link.href = canvas.toDataURL("image/png");
@@ -80,32 +80,4 @@
         b.innerText = label;
       }
     });
-  }
-
-  document.addEventListener("DOMContentLoaded", async () => {
-    fixWording();
-    bind("pay5-btn", "cert5");
-    bind("pay15-btn", "train15");
-    const cb = $("#cert-btn");
-    if (cb) {
-      const c = cb.cloneNode(true);
-      cb.parentNode.replaceChild(c, cb);
-      c.addEventListener("click", makeCert);
     }
-    const id = new URLSearchParams(window.location.search).get("checkout_id");
-    if (!id) return;
-    try {
-      const r = await fetch("/api/verify?checkout_id=" + encodeURIComponent(id));
-      const d = await r.json();
-      if (d.paid) {
-        showUnlockedScreen(
-          localStorage.getItem("iq_name") || "Candidate",
-          parseInt(localStorage.getItem("iq_score") || "124"),
-          d.plan === "train15"
-        );
-      } else {
-        alert("Payment not confirmed yet. If you paid, wait a minute and refresh.");
-      }
-    } catch (e) {}
-  });
-})();
