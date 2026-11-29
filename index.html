@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Global Cognitive & IQ Assessment</title>
-  <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -120,6 +119,7 @@
     }
     .training-day h4 { margin: 0 0 4px 0; color: #fbbf24; }
     .training-day p { margin: 0; font-size: 14px; color: #cbd5e1; }
+    #cert-canvas { display: none; }
   </style>
 </head>
 <body>
@@ -155,11 +155,11 @@
         <strong class="blur">132 (Gifted)</strong>
       </div>
       <p style="font-size: 14px; color: #cbd5e1;">
-        Unlock your exact score, percentile rank, and downloadable PDF Certificate, or upgrade to include our 14-Day Cognitive Training Program:
+        Unlock your exact score, percentile rank, and downloadable Official Certificate, or upgrade to include our 14-Day Cognitive Training Program:
       </p>
 
       <button id="pay5-btn" type="button">
-        Unlock Score + PDF Certificate — $5
+        Unlock Score + Official Certificate — $5
       </button>
       <button id="pay15-btn" class="btn-gold" type="button">
         Unlock Score + Certificate + Brain Training — $15
@@ -175,7 +175,7 @@
         <div style="font-size: 14px; color: #a7f3d0;" id="iq-category">Superior Intelligence</div>
       </div>
 
-      <button id="cert-btn" class="btn-green" type="button">Download Official PDF Certificate</button>
+      <button id="cert-btn" class="btn-green" type="button">Download Official Certificate</button>
 
       <div id="training-section" class="hidden" style="margin-top: 24px; border-top: 1px solid #334155; padding-top: 18px;">
         <h3>14-Day Cognitive & IQ Training</h3>
@@ -205,6 +205,8 @@
     </div>
   </div>
 
+  <canvas id="cert-canvas" width="1200" height="850"></canvas>
+
   <script>
     const questions = [
       { q: "Which number comes next: 2, 6, 12, 20, 30, ?", opts: ["40", "42", "44", "36"], ans: 1 },
@@ -233,3 +235,4 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
+        
