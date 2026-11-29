@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Cognitive & IQ Assessment</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #1e293b;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid #334155;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .badge {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #dbeafe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #3b82f6;
+      color: white;
+      transition: transform 0.1s, background 0.2s;
+    }
+    button:active { transform: scale(0.98); }
+    button:hover { background: #2563eb; }
+    .opt-btn {
+      background: #0f172a;
+      border: 1px solid #334155;
+      text-align: left;
+      font-weight: 500;
+    }
+    .opt-btn:hover { background: #1e293b; border-color: #3b82f6; }
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+    }
+    .btn-green {
+      background: #10b981;
+      color: #064e3b;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #0f172a;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #3b82f6;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .blur-box {
+      background: #0f172a;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 16px 0;
+      border: 1px dashed #475569;
+    }
+    .blur { filter: blur(7px); user-select: none; font-size: 28px; color: #38bdf8; }
+    .hidden { display: none; }
+    .training-day {
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border-left: 4px solid #f59e0b;
+    }
+    .training-day h4 { margin: 0 0 4px 0; color: #fbbf24; }
+    .training-day p { margin: 0; font-size: 14px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- 1. START SCREEN -->
+    <div id="start-screen">
+      <span class="badge">Standardized Cognitive Test</span>
+      <h2>Official IQ & Logic Assessment</h2>
+      <p style="color: #cbd5e1; line-height: 1.5;">
+        Test your pattern recognition, numerical reasoning, and logical deduction across 20 curated questions.
+      </p>
+      <input type="text" id="username" placeholder="Enter your full name (for certificate)" />
+      <button onclick="startQuiz()">Start 20-Question Test</button>
+      <p style="font-size: 12px; color: #64748b; text-align: center; margin-top: 12px;">
+        Takes ~5 minutes • Instant scoring
+      </p>
+    </div>
+
+    <!-- 2. QUIZ SCREEN -->
+    <div id="quiz-screen" class="hidden">
+      <div class="top-bar">
+        <span id="progress-text">Question 1 of 20</span>
+        <span id="timer-text">00:00</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+      <h3 id="question-text" style="line-height: 1.4;"></h3>
+      <div id="options"></div>
+    </div>
+
+    <!-- 3. PAYWALL SCREEN -->
+    <div id="paywall-screen" class="hidden">
+      <span class="badge" style="background: #065f46; color: #a7f3d0;">Analysis Complete</span>
+      <h2>Your IQ Score is Ready!</h2>
+      <div class="blur-box">
+        <div style="font-size: 13px; color: #94a3b8; margin-bottom: 4px;">CALCULATED IQ SCORE</div>
+        <strong class="blur">132 (Gifted)</strong>
+      </div>
+      <p style="font-size: 14px; color: #cbd5e1;">
+        Unlock your exact score, percentile rank, and downloadable PDF Certificate, or upgrade to include our 14-Day Cognitive Training Program:
+      </p>
+
+      <!-- REPLACE THESE TWO LINKS WITH YOUR FLUTTERWAVE PAYMENT LINKS -->
+      <button onclick="window.location.href='https://flutterwave.com'">
+        Unlock Score + PDF Certificate — $5
+      </button>
+      <button class="btn-gold" onclick="window.location.href='https://flutterwave.com'">
+        Unlock Score + Certificate + Brain Training — $15
+      </button>
+    </div>
+
+    <!-- 4. UNLOCKED RESULTS SCREEN -->
+    <div id="result-screen" class="hidden">
+      <span class="badge" style="background: #1e40af;">Verified Result</span>
+      <h2>Well done, <span id="display-name"></span>!</h2>
+      <div class="blur-box" style="border-style: solid; border-color: #3b82f6;">
+        <div style="font-size: 13px; color: #94a3b8;">YOUR OFFICIAL IQ SCORE</div>
+        <div style="font-size: 42px; font-weight: 800; color: #38bdf8;" id="final-score">125</div>
+        <div style="font-size: 14px; color: #a7f3d0;" id="iq-category">Superior Intelligence</div>
+      </div>
+
+      <button class="btn-green" onclick="downloadCertificate()">Download Official PDF Certificate</button>
+
+      <!-- 14-DAY BRAIN TRAINING MODULE ($15 TIER) -->
+      <div id="training-section" class="hidden" style="margin-top: 24px; border-top: 1px solid #334155; padding-top: 18px;">
+        <h3>14-Day Cognitive & IQ Training</h3>
+        <p style="font-size: 14px; color: #94a3b8;">Complete these daily 15-minute drills to boost working memory and processing speed:</p>
+        
+        <div class="training-day">
+          <h4>Days 1–3: Dual N-Back Memory</h4>
+          <p>Practice recalling both visual positions and spoken letters from 2 steps back. Increases fluid intelligence.</p>
+        </div>
+        <div class="training-day">
+          <h4>Days 4–6: Mental Arithmetic Chains</h4>
+          <p>Start with 7, add 13, double it, subtract 9, divide by 3—do 10 chains daily without paper.</p>
+        </div>
+        <div class="training-day">
+          <h4>Days 7–10: Reverse Visualization</h4>
+          <p>Look at a complex object for 10 seconds, close your eyes, and mentally rotate it 180 degrees.</p>
+        </div>
+        <div class="training-day">
+          <h4>Days 11–14: Deductive Logic Grids</h4>
+          <p>Solve 3x3 Einstein/Zebra logic puzzles under a 5-minute timer to sharpen executive speed.</p>
+        </div>
+      </div>
+
+      <button onclick="resetTest()" style="background: transparent; border: 1px solid #475569; color: #94a3b8; margin-top: 16px; font-size: 14px;">
+        Retake Assessment
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "Which number comes next: 2, 6, 12, 20, 30, ?", opts: ["40", "42", "44", "36"], ans: 1 },
+      { q: "BOOK is to READING as FORK is to:", opts: ["DRAWING", "WRITING", "STIRRING", "EATING"], ans: 3 },
+      { q: "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops definitely Lazzies?", opts: ["Yes", "No", "Impossible to tell"], ans: 0 },
+      { q: "Which number does not belong: 2, 3, 5, 7, 9, 11", opts: ["3", "7", "9", "11"], ans: 2 },
+      { q: "A bat and a ball cost $1.10 total. The bat costs $1.00 more than the ball. How much is the ball?", opts: ["$0.10", "$0.05", "$0.01", "$0.15"], ans: 1 },
+      { q: "Find the missing number: 3, 9, 27, 81, ?", opts: ["162", "243", "210", "324"], ans: 1 },
+      { q: "Which word is the odd one out?", opts: ["Triangle", "Square", "Circle", "Rectangle"], ans: 2 },
+      { q: "If 5 machines take 5 minutes to make 5 widgets, how long would it take 100 machines to make 100 widgets?", opts: ["100 minutes", "20 minutes", "5 minutes", "1 minute"], ans: 2 },
+      { q: "Rearrange the letters 'CIFAIPC' to get the name of an:", opts: ["Animal", "Ocean", "City", "Country"], ans: 1 },
+      { q: "Which number completes the pattern: 1, 1, 2, 3, 5, 8, ?", opts: ["11", "12", "13", "15"], ans: 2 },
+      { q: "LIGHT is to DARK as HEAVY is to:", opts: ["WEIGHT", "FEATHER", "LIGHT", "HARD"], ans: 2 },
+      { q: "Mary's father has 5 daughters: Nana, Nene, Nini, Nono. What is the 5th daughter's name?", opts: ["Nunu", "Mary", "Nina", "Nana"], ans: 1 },
+      { q: "What comes next in the sequence: J, F, M, A, M, J, ?", opts: ["A", "S", "J", "O"], ans: 2 },
+      { q: "A cube is painted red on all sides and cut into 27 equal smaller cubes. How many small cubes have NO paint on them?", opts: ["0", "1", "6", "8"], ans: 1 },
+      { q: "Which fraction is the largest?", opts: ["3/4", "5/8", "7/10", "2/3"], ans: 0 },
+      { q: "In a lake, there is a patch of lily pads. Every day, the patch doubles in size. If it takes 48 days to cover the entire lake, how long does it take to cover half the lake?", opts: ["24 days", "36 days", "47 days", "46 days"], ans: 2 },
+      { q: "FINGER is to HAND as LEAF is to:", opts: ["TREE", "BRANCH", "FOREST", "BARK"], ans: 1 },
+      { q: "What is 25% of 25% of 400?", opts: ["100", "50", "25", "10"], ans: 2 },
+  
