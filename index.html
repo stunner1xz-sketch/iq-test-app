@@ -234,13 +234,7 @@
     let currentQ = 0, score = 0, seconds = 0, timerInterval;
 
     document.addEventListener("DOMContentLoaded", () => {
-            const params = new URLSearchParams(window.location.search);
-      const unlockType = params.get("unlocked");
-      if (unlockType === "cert5" || unlockType === "train15") {
-        const savedName = localStorage.getItem("iq_name") || "Candidate";
-        const savedScore = parseInt(localStorage.getItem("iq_score") || "124");
-        showUnlockedScreen(savedName, savedScore, unlockType === "train15");
-      }
+            
 
       document.getElementById("start-btn").addEventListener("click", () => {
         const name = document.getElementById("username").value.trim();
@@ -362,5 +356,6 @@
       link.click();
     }
   </script>
+<script src="/payments.js"></script>
 </body>
 </html>
