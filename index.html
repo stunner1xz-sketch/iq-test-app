@@ -124,7 +124,6 @@
 </head>
 <body>
   <div class="card">
-    <!-- 1. START SCREEN -->
     <div id="start-screen">
       <span class="badge">Standardized Cognitive Test</span>
       <h2>Official IQ & Logic Assessment</h2>
@@ -132,13 +131,12 @@
         Test your pattern recognition, numerical reasoning, and logical deduction across 20 curated questions.
       </p>
       <input type="text" id="username" placeholder="Enter your full name (for certificate)" />
-      <button onclick="startQuiz()">Start 20-Question Test</button>
+      <button id="start-btn" type="button">Start 20-Question Test</button>
       <p style="font-size: 12px; color: #64748b; text-align: center; margin-top: 12px;">
         Takes ~5 minutes • Instant scoring
       </p>
     </div>
 
-    <!-- 2. QUIZ SCREEN -->
     <div id="quiz-screen" class="hidden">
       <div class="top-bar">
         <span id="progress-text">Question 1 of 20</span>
@@ -149,7 +147,6 @@
       <div id="options"></div>
     </div>
 
-    <!-- 3. PAYWALL SCREEN -->
     <div id="paywall-screen" class="hidden">
       <span class="badge" style="background: #065f46; color: #a7f3d0;">Analysis Complete</span>
       <h2>Your IQ Score is Ready!</h2>
@@ -161,16 +158,14 @@
         Unlock your exact score, percentile rank, and downloadable PDF Certificate, or upgrade to include our 14-Day Cognitive Training Program:
       </p>
 
-      <!-- PESAPAL PAYMENT LINKS -->
-      <button onclick="window.location.href='https://pesapal.com'">
+      <button id="pay5-btn" type="button">
         Unlock Score + PDF Certificate — $5
       </button>
-      <button class="btn-gold" onclick="window.location.href='https://pesapal.com'">
+      <button id="pay15-btn" class="btn-gold" type="button">
         Unlock Score + Certificate + Brain Training — $15
       </button>
     </div>
 
-    <!-- 4. UNLOCKED RESULTS SCREEN -->
     <div id="result-screen" class="hidden">
       <span class="badge" style="background: #1e40af;">Verified Result</span>
       <h2>Well done, <span id="display-name"></span>!</h2>
@@ -180,9 +175,8 @@
         <div style="font-size: 14px; color: #a7f3d0;" id="iq-category">Superior Intelligence</div>
       </div>
 
-      <button class="btn-green" onclick="downloadCertificate()">Download Official PDF Certificate</button>
+      <button id="cert-btn" class="btn-green" type="button">Download Official PDF Certificate</button>
 
-      <!-- 14-DAY BRAIN TRAINING MODULE ($15 TIER) -->
       <div id="training-section" class="hidden" style="margin-top: 24px; border-top: 1px solid #334155; padding-top: 18px;">
         <h3>14-Day Cognitive & IQ Training</h3>
         <p style="font-size: 14px; color: #94a3b8;">Complete these daily 15-minute drills to boost working memory and processing speed:</p>
@@ -205,7 +199,7 @@
         </div>
       </div>
 
-      <button onclick="resetTest()" style="background: transparent; border: 1px solid #475569; color: #94a3b8; margin-top: 16px; font-size: 14px;">
+      <button id="reset-btn" type="button" style="background: transparent; border: 1px solid #475569; color: #94a3b8; margin-top: 16px; font-size: 14px;">
         Retake Assessment
       </button>
     </div>
@@ -232,4 +226,10 @@
       { q: "FINGER is to HAND as LEAF is to:", opts: ["TREE", "BRANCH", "FOREST", "BARK"], ans: 1 },
       { q: "What is 25% of 25% of 400?", opts: ["100", "50", "25", "10"], ans: 2 },
       { q: "If you overtake the person in 2nd place in a race, what position are you in now?", opts: ["1st place", "2nd place", "3rd place", "Last place"], ans: 1 },
-  
+      { q: "Find the next number: 100, 96, 88, 76, 60, ?", opts: ["44", "40", "48", "36"], ans: 1 }
+    ];
+
+    let currentQ = 0, score = 0, seconds = 0, timerInterval;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
